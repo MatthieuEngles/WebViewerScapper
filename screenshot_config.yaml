@@ -1,0 +1,230 @@
+# Configuration Django Site Screenshot Capture
+# Copier ce fichier à la racine du projet sous le nom: screenshot_config.yaml
+
+# =============================================================================
+# SITE
+# =============================================================================
+site:
+  base_url: "http://localhost:8085"
+  max_pages: 100
+  timeout: 30000  # millisecondes
+
+# =============================================================================
+# VIEWPORTS / RÉSOLUTIONS
+# =============================================================================
+viewports:
+  desktop:
+    width: 1920
+    height: 1080
+    enabled: true
+
+  laptop:
+    width: 1366
+    height: 768
+    enabled: false
+
+  tablet:
+    width: 768
+    height: 1024
+    enabled: false
+
+  mobile:
+    width: 375
+    height: 812
+    enabled: false
+
+# =============================================================================
+# CAPTURE
+# =============================================================================
+capture:
+  full_page: true
+  output_dir: "screenshots"
+  format: "png"           # png ou jpg
+  quality: 90             # uniquement pour jpg (1-100)
+  delay_after_load: 500   # ms - attendre après chargement
+
+  # Organisation des fichiers
+  # {viewport} = nom du viewport (desktop, mobile, etc.)
+  # {path} = chemin de l'URL
+  # {date} = date YYYY-MM-DD
+  filename_template: "{viewport}/{path}"
+
+# =============================================================================
+# AUTHENTIFICATION
+# =============================================================================
+auth:
+  enabled: true
+
+  # Type: "form" (formulaire Django), "basic" (HTTP Basic Auth), "token"
+  type: "form"
+
+  # Configuration formulaire
+  login_url: "/accounts/login/"
+  username_field: "username"       # name ou id du champ
+  password_field: "password"       # name ou id du champ
+  submit_selector: "button[type='submit']"
+
+  # Vérification du succès
+  success_indicator: "body"  # sélecteur présent si connecté (à adapter à ton site)
+  failure_indicator: ".errorlist"  # sélecteur présent si échec (Django default)
+
+  # Credentials (optionnel - sinon demandé interactivement)
+  # ATTENTION: ne pas commiter ces valeurs!
+  # Préférer les variables d'environnement:
+  #   SCREENSHOT_USERNAME et SCREENSHOT_PASSWORD
+  # username: ""
+  # password: ""
+
+# =============================================================================
+# EXCLUSIONS
+# =============================================================================
+# Patterns regex des URLs à ignorer
+
+exclude_patterns:
+  # Admin Django
+  - "^/admin/.*"
+  - "^/admin$"
+
+  # API
+  - "^/api/.*"
+
+  # Debug toolbar
+  - "^/__debug__/.*"
+
+  # Fichiers statiques
+  - "^/static/.*"
+  - "^/media/.*"
+
+  # URLs avec query strings
+  - ".*\\?.*"
+
+  # Actions de déconnexion
+  - ".*/logout/?$"
+  - ".*/signout/?$"
+
+  # Pagination (optionnel)
+  # - ".*/page/[0-9]+/?$"
+
+  # Flux RSS/Atom
+  - ".*/feed/?$"
+  - ".*/rss/?$"
+
+# =============================================================================
+# URLS PRIORITAIRES
+# =============================================================================
+# Ces URLs seront crawlées en premier (ordre important)
+
+priority_urls:
+  - "/"
+  - "/about/"
+  - "/contact/"
+  - "/services/"
+  - "/products/"
+
+# =============================================================================
+# URLS FORCÉES
+# =============================================================================
+# URLs à toujours capturer même si non découvertes par le crawler
+# Utile pour les pages orphelines ou générées dynamiquement
+
+force_urls: []
+  # - "/landing-page-speciale/"
+  # - "/promo-2024/"
+
+# =============================================================================
+# ATTENTE
+# =============================================================================
+# Sélecteurs à attendre avant de capturer (utile pour le contenu async)
+
+wait_for_selectors: []
+  # - ".content-loaded"
+  # - "#main-content"
+  # - "[data-loaded='true']"
+
+# Timeout pour l'attente des sélecteurs (ms)
+wait_timeout: 5000
+
+# =============================================================================
+# ÉLÉMENTS À MASQUER
+# =============================================================================
+# Ces éléments seront cachés (display: none) avant la capture
+# Utile pour les popups, banners cookies, etc.
+
+hide_selectors:
+  - ".cookie-banner"
+  - ".cookie-consent"
+  - "#cookie-notice"
+  - ".popup-overlay"
+  - ".modal-backdrop"
+  - ".chat-widget"
+  - "#intercom-container"
+  - ".newsletter-popup"
+
+# =============================================================================
+# ÉLÉMENTS À SUPPRIMER
+# =============================================================================
+# Ces éléments seront complètement supprimés du DOM avant capture
+
+remove_selectors: []
+  # - ".ads-container"
+  # - "#third-party-widget"
+
+# =============================================================================
+# ACTIONS PRÉ-CAPTURE
+# =============================================================================
+# Actions à exécuter avant chaque capture
+
+pre_capture_actions: []
+  # Fermer une modal
+  # - type: "click"
+  #   selector: ".modal .close-button"
+  #   optional: true  # ne pas échouer si pas trouvé
+
+  # Attendre
+  # - type: "wait"
+  #   duration: 1000
+
+  # Scroll pour charger le lazy content
+  # - type: "scroll"
+  #   direction: "bottom"
+
+  # Exécuter du JS custom
+  # - type: "evaluate"
+  #   script: "window.scrollTo(0, 0)"
+
+# =============================================================================
+# RAPPORT
+# =============================================================================
+report:
+  enabled: true
+  output: "screenshots/report.json"
+
+  # Inclure dans le rapport
+  include_successful: true
+  include_failed: true
+  include_excluded: true
+  include_timing: true
+  include_file_sizes: true
+
+# =============================================================================
+# AVANCÉ
+# =============================================================================
+advanced:
+  # Nombre de captures en parallèle (1 = séquentiel)
+  parallel_captures: 1
+
+  # User agent custom
+  user_agent: null  # null = user agent par défaut de Playwright
+
+  # Headers HTTP additionnels
+  extra_headers: {}
+    # X-Custom-Header: "value"
+
+  # Ignorer les erreurs HTTPS
+  ignore_https_errors: false
+
+  # Mode headless (false = voir le navigateur)
+  headless: true
+
+  # Slow motion (ms entre les actions) - utile pour debug
+  slow_mo: 0

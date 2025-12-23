@@ -1,0 +1,32 @@
+# Environnement
+.envrc
+.env
+*.env
+
+# Screenshots générés
+screenshots/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+
+# Config projet (prompts initiaux)
+project_config/
+
+# OS
+.DS_Store
+Thumbs.db

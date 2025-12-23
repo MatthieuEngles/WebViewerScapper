@@ -1,0 +1,8 @@
+# Screenshot Capture Tool - Dépendances
+playwright>=1.40.0
+rich>=13.0.0
+click>=8.0.0
+pyyaml>=6.0.0
+
+# Optionnel - stockage sécurisé des credentials
+# keyring>=24.0.0
